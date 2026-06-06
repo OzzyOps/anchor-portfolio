@@ -1,0 +1,15 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# Map the friendly /api/* paths to the Netlify functions so the frontend code
+# is identical across Vercel and Netlify.
+[[redirects]]
+  from = "/api/quote"
+  to = "/.netlify/functions/quote"
+  status = 200
+
+[[redirects]]
+  from = "/api/fx"
+  to = "/.netlify/functions/fx"
+  status = 200

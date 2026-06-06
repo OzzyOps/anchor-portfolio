@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anchor · Portfolio Tracker</title>
+  <meta name="description" content="A self-hosted portfolio tracker with live global market data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark"></div>
+        <div>
+          <div class="ek">Portfolio Tracker</div>
+          <h1>Anchor</h1>
+        </div>
+      </div>
+      <div class="asof">Prices last updated<br><b id="asof">— not yet refreshed —</b></div>
+    </header>
+
+    <div class="note">
+      <span class="i">!</span>
+      <div><b>This is a tracker, not advice.</b> Live data depends on your provider &amp; plan — real-time where licensed, otherwise delayed (often ~15&nbsp;min) or last-close. Every price cell is editable. Cross-currency totals convert at today's FX (purchase-date FX isn't tracked). For decisions about real money, consider a regulated adviser.</div>
+    </div>
+
+    <div class="bar">
+      <div class="seg" id="currSeg">
+        <label>Display in</label>
+        <button data-c="GBP" data-s="£" class="on">£ GBP</button>
+        <button data-c="USD" data-s="$">$ USD</button>
+        <button data-c="EUR" data-s="€">€ EUR</button>
+      </div>
+      <div class="seg" id="autoSeg">
+        <label>Auto-refresh</label>
+        <button data-ms="0" class="on">Off</button>
+        <button data-ms="60000">1m</button>
+        <button data-ms="300000">5m</button>
+        <button data-ms="900000">15m</button>
+      </div>
+      <div class="refresh">
+        <span class="status" id="status"></span>
+        <button class="btn" id="refreshBtn"><span id="rIcon">↻</span> Refresh prices</button>
+      </div>
+    </div>
+
+    <!-- HOLDINGS -->
+    <div class="card">
+      <div class="card-h"><h2>Your holdings</h2><span class="sub">Edit cells directly · prices fill on refresh</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Holding</th><th>Shares</th><th>Avg cost</th><th>Ccy</th>
+              <th>Price</th><th>Value</th><th>P/L</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="tbl-foot">
+        <button class="lbtn" id="addBtn">+ Add holding</button>
+        <button class="lbtn" id="exBtn">Load example portfolio</button>
+        <button class="lbtn" id="clearBtn">Clear all</button>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="stats" id="stats"></div>
+
+    <!-- DASHBOARD -->
+    <div class="dash">
+      <div class="col">
+        <div class="card">
+          <div class="card-h"><h2>Allocation by holding</h2><span class="sub" id="allocSub"></span></div>
+          <div class="alloc" id="alloc"><div class="empty">Add holdings to see allocation.</div></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>By sector</h2><span class="sub">where available</span></div>
+          <div id="sector"><div class="empty">Sector data is optional — see README.</div></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="card-h"><h2>Concentration</h2><span class="sub">single-stock risk</span></div>
+          <div class="cgrid" id="conc"><div class="empty" style="grid-column:1/-1">No data yet.</div></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Observations</h2><span class="sub">factual, not advice</span></div>
+          <ul class="obs" id="obs"><li class="muted">Add holdings to generate observations.</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="foot">
+      <b>How values are computed:</b> per-holding P/L uses your average cost and current price in that holding's own currency. Portfolio totals and allocation convert every holding to your display currency at the FX rate fetched on refresh, so cross-currency totals are approximate and move with FX. <b>Concentration</b> uses each holding's share of total value; the diversification score is a Herfindahl index (sum of squared weights) where lower means more spread out. <b>Limits:</b> coverage and real-time vs delayed depend on your data provider and plan; the app does not account for dividends, fees, or taxes, and it can't push updates while closed. UK-listed stocks often quote in pence — enter prices in the same unit as your average cost. None of this is a recommendation to buy or sell.
+      <br><br><span class="prov">Market data by <a href="https://twelvedata.com" target="_blank" rel="noopener">Twelve&nbsp;Data</a> · holdings saved locally in your browser</span>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

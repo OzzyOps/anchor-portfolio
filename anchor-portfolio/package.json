@@ -1,0 +1,15 @@
+{
+  "name": "anchor-portfolio",
+  "version": "1.0.0",
+  "description": "Anchor — a self-hosted portfolio tracker with live global market data (provider-agnostic, key kept server-side).",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "dev:vercel": "vercel dev",
+    "dev:netlify": "netlify dev"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
